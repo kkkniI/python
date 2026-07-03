@@ -18,6 +18,10 @@ st.set_page_config(page_title="Admin Panel - Rumah Adat", page_icon="⚙️", la
 if 'admin_logged_in' not in st.session_state:
     st.session_state.admin_logged_in = False
 
+if st.session_state.admin_logged_in:
+    st.sidebar.markdown("---")
+    st.sidebar.page_link("app.py", label="🏠 Kembali ke Beranda", use_container_width=True)
+    
 if not st.session_state.admin_logged_in:
     st.title("🔒 Login Admin")
     password_input = st.text_input("Masukkan Password Admin:", type="password")
@@ -28,7 +32,7 @@ if not st.session_state.admin_logged_in:
         else:
             st.error("Password salah!")
     st.stop() # Hentikan eksekusi kode di bawah ini jika belum login
-    st.page_link("app.py", label="🏠 Beranda Utama", use_container_width=True)
+    
 
 # Jika sudah login, tampilkan tombol logout di sidebar
 with st.sidebar:
