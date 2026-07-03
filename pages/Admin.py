@@ -28,6 +28,7 @@ if not st.session_state.admin_logged_in:
         else:
             st.error("Password salah!")
     st.stop() # Hentikan eksekusi kode di bawah ini jika belum login
+    st.page_link("app.py", label="🏠 Beranda Utama", use_container_width=True)
 
 # Jika sudah login, tampilkan tombol logout di sidebar
 with st.sidebar:
