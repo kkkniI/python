@@ -10,7 +10,7 @@ st.set_page_config(
 
 
 st.title("Website Klasifikasi Rumah Adat Indonesia")
-st.image("assets/png-transparent-indonesia-blank-map-map-hand-monochrome-computer-wallpaper.png", use_container_width=True)
+st.image("assets/imagerumahA.png", use_container_width=True)
 st.markdown("""
 ### Fitur:
 - **Untuk Pengguna**: Unggah dan klasifikasikan gambar Rumah adat.
