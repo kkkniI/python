@@ -134,7 +134,7 @@ st.set_page_config(page_title="Klasifikasi Rumah Adat", page_icon="🛖", layout
 st.title("🛖 Sistem Klasifikasi Rumah Adat Indonesia")
 st.markdown("---")
 
-uploaded_file = st.file_uploader("Unggah gambar rumah adat (jpg, jpeg, png)...", type=["jpg", "jpeg", "png"])
+uploaded_file = st.file_uploader("Unggah gambar rumah adat (jpg, jpeg, png)... Pastikan gambar jelas dan tidak blur", type=["jpg", "jpeg", "png"])
 
 if uploaded_file is not None:
     uploaded_img = Image.open(uploaded_file)
@@ -185,16 +185,16 @@ if uploaded_file is not None:
         st.write(f"**Material Utama:** {house_info.get('Material Utama', 'Belum ada data')}")
 
         # Gambar Referensi Lokal
-        st.subheader("Gambar Referensi")
-        reference_images = get_reference_images(predicted_house)
-        if reference_images:
-            cols = st.columns(len(reference_images))
-            for idx, (img, caption) in enumerate(reference_images):
-                with cols[idx]:
-                    st.image(img, width='stretch')
-                    st.markdown(f"<p style='text-align: center; color: gray; font-size: 14px;'>{caption.title()}</p>", unsafe_allow_html=True)
-        else:
-            st.info(f"Belum ada gambar referensi untuk {predicted_house} di folder lokal.")
+        # st.subheader("Gambar Referensi")
+        # reference_images = get_reference_images(predicted_house)
+        # if reference_images:
+        #     cols = st.columns(len(reference_images))
+        #     for idx, (img, caption) in enumerate(reference_images):
+        #         with cols[idx]:
+        #             st.image(img, width='stretch')
+        #             st.markdown(f"<p style='text-align: center; color: gray; font-size: 14px;'>{caption.title()}</p>", unsafe_allow_html=True)
+        # else:
+        #     st.info(f"Belum ada gambar referensi untuk {predicted_house} di folder lokal.")
         
         st.markdown("---")
         
@@ -231,4 +231,4 @@ if uploaded_file is not None:
                     st.success("✅ Terima kasih! Feedback kamu berhasil disimpan.")
     
     else:
-        st.warning(f"🔍 Gambar tidak dikenali. Tingkat keyakinan ({res['confidence']:.2%}) berada di bawah batas minimum ({res['threshold']:.2%}).")
+        st.warning(f"🔍 Gambar tidak dikenali. Tingkat keyakinan ({res['confidence']:.2%}) berada di bawah batas minimum ({res['threshold']:.2%}). Pastikan gambar jelas dan tidak blur ")
