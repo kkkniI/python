@@ -4,7 +4,7 @@ from PIL import Image
 st.set_page_config(
     
     page_title="Klasifikasi Rumah adat",
-    page_icon="assets/pngtree-rumah-adat-padang-minang-free-vector-and-png-png-image_5213636.png",
+    page_icon="assets/imagerumahA.png",
     layout="wide"
 )
 
@@ -19,7 +19,7 @@ st.markdown("""
 st.write("Aplikasi ini merupakan sistem klasifikasi gambar Rumah adat Indonesia berbasis deep learning dengan arsitektur MobileNetV2.\
             Model telah dilatih untuk mengenali 5 jenis Rumah adat Indonesia dengan akurasi validasi lebih dari 93%.")
 
-st.caption("Note: Saat ini klasifikasi terbatas pada 5 jenis Rumah adat, yaitu gadang, honai, joglo, panjang, tongkongan, " )
+st.caption("Note: Saat ini klasifikasi terbatas pada 5 jenis Rumah adat, yaitu gadang, honai, joglo, panjang, tongkonan " )
 
 st.markdown("---")
 
