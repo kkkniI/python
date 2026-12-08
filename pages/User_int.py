@@ -192,7 +192,7 @@ if uploaded_file is not None:
             for idx, (img, caption) in enumerate(reference_images):
                 with cols[idx]:
                     st.image(img, width='stretch')
-                    st.markdown(f"<p style='text-align: center; color: gray; font-size: 14px;'>{caption.title()}</p>", unsafe_allow_html=True)
+                    
         else:
             st.info(f"Belum ada gambar referensi untuk {predicted_house} di folder lokal.")
         
