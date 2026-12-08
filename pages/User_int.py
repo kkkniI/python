@@ -63,7 +63,7 @@ def get_house_info(house_name):
     except FileNotFoundError:
         return {}
 
-def get_reference_images(house_name, max_images=5):
+def get_reference_images(house_name, max_images=5, target_size=(600, 400)):
     """Membaca maksimal 5 gambar acak dari folder lokal images-example/"""
     folder_path = os.path.join("images-examples", house_name)
     images = []
