@@ -184,17 +184,17 @@ if uploaded_file is not None:
         st.write(f"**Fungsi:** {house_info.get('Fungsi', 'Belum ada data')}")
         st.write(f"**Material Utama:** {house_info.get('Material Utama', 'Belum ada data')}")
 
-        # Gambar Referensi Lokal
-        # st.subheader("Gambar Referensi")
-        # reference_images = get_reference_images(predicted_house)
-        # if reference_images:
-        #     cols = st.columns(len(reference_images))
-        #     for idx, (img, caption) in enumerate(reference_images):
-        #         with cols[idx]:
-        #             st.image(img, width='stretch')
-        #             st.markdown(f"<p style='text-align: center; color: gray; font-size: 14px;'>{caption.title()}</p>", unsafe_allow_html=True)
-        # else:
-        #     st.info(f"Belum ada gambar referensi untuk {predicted_house} di folder lokal.")
+        Gambar Referensi Lokal
+        st.subheader("Gambar Referensi")
+        reference_images = get_reference_images(predicted_house)
+        if reference_images:
+            cols = st.columns(len(reference_images))
+            for idx, (img, caption) in enumerate(reference_images):
+                with cols[idx]:
+                    st.image(img, width='stretch')
+                    st.markdown(f"<p style='text-align: center; color: gray; font-size: 14px;'>{caption.title()}</p>", unsafe_allow_html=True)
+        else:
+            st.info(f"Belum ada gambar referensi untuk {predicted_house} di folder lokal.")
         
         st.markdown("---")
         
