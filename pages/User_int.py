@@ -2,7 +2,7 @@ import streamlit as st
 import numpy as np
 import tensorflow as tf
 from tensorflow.keras.preprocessing import image
-from PIL import Image
+from PIL import Image, imageOps
 import os
 import json
 from datetime import datetime
@@ -81,10 +81,18 @@ def get_reference_images(house_name, max_images=5):
         # 4. Buka dan proses gambar yang sudah terpilih
         for filename in file_terpilih:
             img_path = os.path.join(folder_path, filename)
-            img = Image.open(img_path)
-            caption = os.path.splitext(filename)[0]
-            images.append((img, caption))
-            
+            with Image.open(img_path) as raw_img:
+                rgb_img = raw_img.convert("RGB")
+                # Potong proporsional dari tengah agar tidak gepeng dan tinggi baris rata
+                aligned_img = ImageOps.fit(
+                    rgb_img,
+                    target_size,
+                    method=Image.Resampling.LANCZOS,
+                    centering=(0.5, 0.5),
+                )
+                caption = os.path.splitext(filename)[0]
+                images.append((aligned_img, caption))
+
     return images
 
 # def preprocess_image(uploaded_file, target_size=(224, 224)):
