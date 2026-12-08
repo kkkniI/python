@@ -184,7 +184,7 @@ if uploaded_file is not None:
         st.write(f"**Fungsi:** {house_info.get('Fungsi', 'Belum ada data')}")
         st.write(f"**Material Utama:** {house_info.get('Material Utama', 'Belum ada data')}")
 
-        Gambar Referensi Lokal
+        #Gambar Referensi Lokal
         st.subheader("Gambar Referensi")
         reference_images = get_reference_images(predicted_house)
         if reference_images:
