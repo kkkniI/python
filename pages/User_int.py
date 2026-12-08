@@ -2,7 +2,7 @@ import streamlit as st
 import numpy as np
 import tensorflow as tf
 from tensorflow.keras.preprocessing import image
-from PIL import Image, imageOps
+from PIL import Image, ImageOps
 import os
 import json
 from datetime import datetime
