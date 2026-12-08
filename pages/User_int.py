@@ -65,7 +65,7 @@ def get_house_info(house_name):
 
 def get_reference_images(house_name, max_images=5):
     """Membaca maksimal 5 gambar acak dari folder lokal images-example/"""
-    folder_path = os.path.join("images-example", house_name)
+    folder_path = os.path.join("images-examples", house_name)
     images = []
     
     if os.path.exists(folder_path):
